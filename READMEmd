@@ -1,0 +1,155 @@
+# Netflix Business Insights Report
+
+## Project Description
+
+This project analyzes Netflix movies and TV shows to discover useful business insights. It uses Python, Polars, and Matplotlib to examine content types, popular genres, content ratings, country-wise distribution, and release-year trends through data analysis and visualizations.
+
+## Project Objectives
+
+- Analyze Movies and TV Shows distribution.
+- Identify the top 10 countries by content count.
+- Find the most common Netflix genres.
+- Analyze content rating distribution.
+- Understand release-year trends.
+- Generate a business insights report.
+
+## Technologies Used
+
+- Python 3.11
+- Polars
+- Matplotlib
+- NumPy
+- VS Code
+
+## Project Folder Structure
+
+```text
+NetflixDataCleaning/
+│
+├── dataset/
+│   └── netflix_titles.csv
+│
+├── output/
+│   ├── netflix_cleaned.csv
+│   ├── content_type_chart.png
+│   ├── top_countries_chart.png
+│   ├── top_genres_chart.png
+│   ├── rating_chart.png
+│   └── release_trend_chart.png
+│
+├── reports/
+│   └── business_insights_report.md
+│
+├── clean_data.py
+├── content_analysis.py
+├── trend_analysis.py
+├── country_analysis.py
+├── rating_genre_analysis.py
+├── business_insights.py
+│
+├── requirements.txt
+└── README.md
+```
+
+## Dataset Information
+
+**Dataset Name:** Netflix Titles Dataset
+
+**Input File:** `netflix_cleaned.csv`
+
+The dataset contains information about Netflix movies and TV shows, including:
+
+- Show ID
+- Title
+- Director
+- Cast
+- Country
+- Date Added
+- Release Year
+- Rating
+- Duration
+- Listed In (Genres)
+
+## Business Analysis Performed
+
+### 1. Content Type Analysis
+
+Analyzes the distribution of Movies and TV Shows available on Netflix.
+
+### 2. Country-Wise Analysis
+
+Identifies the top 10 countries contributing Netflix titles.
+
+### 3. Genre Analysis
+
+Finds the most common genres available on Netflix.
+
+### 4. Content Rating Analysis
+
+Examines different content ratings such as TV-MA, TV-14, PG-13, R, and PG.
+
+### 5. Release Year Trend Analysis
+
+Analyzes Netflix content distribution across different release years.
+
+## Output Files
+
+The project generates the following visualizations:
+
+1. `content_type_chart.png` – Movies vs TV Shows distribution.
+2. `top_countries_chart.png` – Top 10 countries by title count.
+3. `top_genres_chart.png` – Top 10 Netflix genres.
+4. `rating_chart.png` – Content rating distribution.
+5. `release_trend_chart.png` – Release-year trends.
+
+The final business report is saved as:
+
+`reports/business_insights_report.md`
+
+## Installation
+
+Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+## How to Run the Project
+
+**Step 1:** Open the NetflixDataCleaning folder in VS Code.
+
+**Step 2:** Open the terminal.
+
+**Step 3:** Install the required libraries.
+
+```bash
+pip install -r requirements.txt
+```
+
+**Step 4:** Make sure `netflix_cleaned.csv` is available inside the `output` folder.
+
+**Step 5:** Run the main Python program.
+
+```bash
+python business_insights.py
+```
+
+**Step 6:** Check the `output` folder for charts and the `reports` folder for the final report.
+
+## Expected Results
+
+- Netflix content distribution analysis.
+- Top 10 countries and genres.
+- Content rating insights.
+- Release-year trend analysis.
+- Five generated charts.
+- Automatically generated business insights report.
+
+## Conclusion
+
+This project provides useful insights into Netflix's content library through data analysis and visualization. Polars helps process the dataset efficiently, while Matplotlib creates clear visualizations. The project demonstrates practical skills in Python programming, data analysis, and business reporting.
+
+## Author
+Nandini Asadhi
+
+Netflix Business Insights Report Project
