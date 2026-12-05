@@ -1,0 +1,4 @@
+
+show_id,type,title,director,cast,country,date_added,release_year,rating,duration,listed_in,description
+s1,Movie,Example Movie,Not Available,Actor A,India,January 1 2020,2019,TV-MA,120 min,Drama,Example description
+s2,TV Show,Example Series,Director A,Actor B,United States,February 2 2021,2020,TV-14,2 Seasons,Comedy,Example description
