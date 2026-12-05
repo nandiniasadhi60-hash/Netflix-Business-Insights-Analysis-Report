@@ -1,0 +1,68 @@
+
+import polars as pl
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+# Project folders
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_FILE = BASE_DIR / "output" / "netflix_cleaned.csv"
+OUTPUT_DIR = BASE_DIR / "output"
+
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+# Load cleaned Netflix dataset
+df = pl.read_csv(INPUT_FILE)
+
+# Remove missing ratings
+rating_data = (
+    df.filter(
+        pl.col("rating").is_not_null()
+        & (pl.col("rating").str.strip_chars() != "")
+    )
+    .group_by("rating")
+    .agg(pl.len().alias("count"))
+    .sort("count", descending=True)
+)
+
+# Convert data for plotting
+ratings = rating_data["rating"].to_list()
+counts = rating_data["count"].to_list()
+
+# Create bar chart
+plt.figure(figsize=(12, 6))
+
+bars = plt.bar(
+    ratings,
+    counts,
+    color="skyblue",
+    edgecolor="black"
+)
+
+# Add values above bars
+for bar in bars:
+    height = bar.get_height()
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        height,
+        str(int(height)),
+        ha="center",
+        va="bottom",
+        fontsize=8
+    )
+
+plt.title("Netflix Content Rating Distribution", fontsize=16)
+plt.xlabel("Content Rating", fontsize=12)
+plt.ylabel("Number of Titles", fontsize=12)
+plt.xticks(rotation=45, ha="right")
+plt.grid(axis="y", linestyle="--", alpha=0.5)
+
+plt.tight_layout()
+
+# Save chart
+chart_path = OUTPUT_DIR / "rating_chart.png"
+plt.savefig(chart_path, dpi=300, bbox_inches="tight")
+
+plt.show()
+plt.close()
+
+print(f"Rating chart generated successfully: {chart_path}")
