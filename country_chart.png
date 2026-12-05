@@ -1,0 +1,120 @@
+
+import polars as pl
+import matplotlib.pyplot as plt
+from pathlib import Path
+
+# =====================================
+# 1. PROJECT PATHS
+# =====================================
+
+BASE_DIR = Path(__file__).resolve().parent
+
+INPUT_FILE = BASE_DIR / "output" / "netflix_cleaned.csv"
+OUTPUT_DIR = BASE_DIR / "output"
+
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+# =====================================
+# 2. LOAD DATASET
+# =====================================
+
+print("Loading Netflix dataset...")
+
+if not INPUT_FILE.exists():
+    raise FileNotFoundError(
+        f"Dataset not found: {INPUT_FILE}"
+    )
+
+df = pl.read_csv(INPUT_FILE)
+
+print("Dataset loaded successfully!")
+
+# =====================================
+# 3. COUNTRY ANALYSIS
+# =====================================
+
+country_data = (
+    df.filter(
+        pl.col("country").is_not_null()
+        & (pl.col("country").str.strip_chars() != "")
+    )
+    .with_columns(
+        pl.col("country").str.split(",")
+    )
+    .explode("country")
+    .with_columns(
+        pl.col("country").str.strip_chars()
+    )
+    .filter(pl.col("country") != "")
+    .group_by("country")
+    .agg(pl.len().alias("count"))
+    .sort("count", descending=True)
+    .head(10)
+)
+
+countries = country_data["country"].to_list()
+counts = country_data["count"].to_list()
+
+if not countries:
+    raise ValueError("No valid country data found.")
+
+# =====================================
+# 4. CREATE COUNTRY CHART
+# =====================================
+
+plt.figure(figsize=(12, 7))
+
+bars = plt.barh(
+    countries[::-1],
+    counts[::-1],
+    color="skyblue",
+    edgecolor="black"
+)
+
+# Add count labels
+for bar in bars:
+    width = bar.get_width()
+
+    plt.text(
+        width + 2,
+        bar.get_y() + bar.get_height() / 2,
+        str(int(width)),
+        va="center",
+        fontsize=9
+    )
+
+plt.title(
+    "Top 10 Countries by Netflix Content",
+    fontsize=16
+)
+
+plt.xlabel("Number of Titles")
+plt.ylabel("Countries")
+
+plt.grid(
+    axis="x",
+    linestyle="--",
+    alpha=0.5
+)
+
+plt.tight_layout()
+
+# =====================================
+# 5. SAVE CHART
+# =====================================
+
+chart_path = OUTPUT_DIR / "country_chart.png"
+
+plt.savefig(
+    chart_path,
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("\nCountry analysis completed!")
+print(f"Chart saved successfully: {chart_path}")
+
+print("\nTop 10 Countries:")
+print(country_data)
